@@ -8,6 +8,8 @@ RUN apt-get update && \
         iproute2 \
         curl \
         ca-certificates \
+        netcat-openbsd \
+        dnsutils \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
