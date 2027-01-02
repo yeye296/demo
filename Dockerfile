@@ -1,23 +1,13 @@
-FROM node:20-bookworm-slim
+FROM louislam/uptime-kuma:2-slim
 
-WORKDIR /app
+USER root
 
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-        procps \
-        iproute2 \
-        curl \
-        ca-certificates \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app/data/upload && chmod -R 777 /app/data
 
-RUN npm install koffi@^2.9.2
-
-COPY . .
-
-RUN chmod +x main
-
-ENV PORT=3000
 EXPOSE 3000
+ENV UPTIME_KUMA_PORT=3000
+ENV PORT=3000
 
-CMD ["./main"]
+ENV NODE_ENV=production
+
+CMD ["node", "server/server.js"]
